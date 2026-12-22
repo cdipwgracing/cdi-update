@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWG Racing - Unduh Aplikasi CDI</title><link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}
+:root{--ac:0,229,255;--ok:#2DE2A6}
+body{margin:0;min-height:100vh;padding:28px 16px 48px;font-family:system-ui,-apple-system,Roboto,sans-serif;color:#EAF1F8;background:radial-gradient(1000px 420px at 50% -8%,rgba(var(--ac),.16),transparent 70%),#060A13}
+.wrap{max-width:720px;margin:0 auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+header img{width:68px;height:68px;border-radius:18px;background:#0A101C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+header h1{margin:0;font-size:22px;letter-spacing:-.2px}header p{margin:3px 0 0;font-size:13px;opacity:.65}
+.card{padding:22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 60%),rgba(12,21,36,.88);border:1px solid rgba(var(--ac),.28);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 2px}
+.ver{font-size:34px;font-weight:700;letter-spacing:-1px}.date{font-size:13px;opacity:.6}
+h2{font-size:11px;letter-spacing:1.6px;opacity:.65;margin:18px 0 8px;font-weight:700}
+ul.ch{list-style:none;margin:0;padding:0;border-radius:14px;background:rgba(0,0,0,.25)}
+ul.ch li{display:flex;gap:10px;padding:9px 14px;font-size:14px;line-height:1.4;border-bottom:1px solid rgba(255,255,255,.06)}
+ul.ch li:last-child{border:0}ul.ch li:before{content:"\2713";color:var(--ok);font-weight:800}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;letter-spacing:1px;color:#04121A;background:linear-gradient(180deg,rgb(var(--ac)),rgba(var(--ac),.78));box-shadow:0 6px 20px rgba(var(--ac),.3);border-radius:14px}
+.card .btn{margin-top:18px;padding:14px;font-size:15px}
+.note{margin-top:12px;font-size:12px;opacity:.55;line-height:1.5}
+.list{margin-top:26px}.list>h2{margin:0 0 10px 4px}
+details{margin-bottom:10px;border-radius:16px;background:rgba(12,21,36,.8);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+details[open]{border-color:rgba(var(--ac),.3)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}summary::-webkit-details-marker{display:none}
+.v{font-weight:700;font-size:16px}.d{font-size:12px;opacity:.55;flex:1}
+.sm{margin-left:auto;padding:8px 14px;font-size:12px;border-radius:10px;white-space:nowrap}
+.arr{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;opacity:.5;transform:rotate(45deg);transition:transform .2s;margin:0 4px 3px 2px}details[open] .arr{transform:rotate(225deg);margin-bottom:-3px}
+.body{padding:0 14px 14px}.body ul.ch{background:rgba(0,0,0,.22)}
+.err{padding:18px;text-align:center;opacity:.7}
+footer{margin-top:30px;text-align:center;font-size:11.5px;opacity:.45;line-height:1.6}
+@media(max-width:480px){.ver{font-size:28px}summary{flex-wrap:wrap}.d{order:3;flex:1 0 100%}}
+</style></head><body><div class="wrap">
+<header><img src="logo.png" alt="PWG Racing"><div><h1>PWG Racing</h1><p>Aplikasi CDI &middot; arsip semua versi</p></div></header>
+<div id="latest"><div class="card err">Memuat…</div></div>
+<div class="list"><h2>SEMUA VERSI</h2><div id="all"></div></div>
+<footer>Setelah diunduh, buka file APK lalu pilih Pasang. Jika diminta, izinkan pemasangan dari sumber ini.<br>Disarankan selalu memakai versi terbaru.</footer>
+</div>
+<script>
+var BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function tgl(s){if(!s)return'';var p=String(s).split('-');return p.length<3?s:(+p[2])+' '+BULAN[+p[1]-1]+' '+p[0]}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function list(c){return '<ul class="ch">'+(c&&c.length?c:['Rilis awal']).map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul>'}
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  var rs=(j.releases&&j.releases.length?j.releases:[{versionCode:j.versionCode,versionName:j.versionName,file:'app.apk',changes:j.changes}]).slice().sort(function(a,b){return b.versionCode-a.versionCode});
+  var n=rs[0];
+  document.getElementById('latest').innerHTML='<div class="card"><span class="tag">VERSI TERBARU</span><div class="top"><span class="ver">v'+esc(n.versionName||n.versionCode)+'</span><span class="date">'+esc(tgl(n.date))+'</span></div><h2>YANG DIPERBARUI</h2>'+list(n.changes)+'<a class="btn" href="'+esc(n.file)+'" download>UNDUH VERSI '+esc(n.versionName||n.versionCode)+'</a></div>';
+  document.getElementById('all').innerHTML=rs.map(function(r,i){
+    return '<details'+(i===0?'':'')+'><summary><span class="v">v'+esc(r.versionName||r.versionCode)+'</span>'+(i===0?'<span class="tag">TERBARU</span>':'')+'<span class="d">'+esc(tgl(r.date))+'</span><a class="btn sm" href="'+esc(r.file)+'" download onclick="event.stopPropagation()">UNDUH</a><span class="arr"></span></summary><div class="body"><h2>YANG DIPERBARUI</h2>'+list(r.changes)+'</div></details>'}).join('');
+}).catch(function(){document.getElementById('latest').innerHTML='<div class="card err">Gagal memuat daftar versi. Coba muat ulang halaman.</div>';document.getElementById('all').innerHTML=''});
+</script></body></html>
