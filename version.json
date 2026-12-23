@@ -1,0 +1,19 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0",
+  "downloadUrl": "https://GANTI-USERNAME.github.io/GANTI-REPO/apk/PWG-v1.0.apk",
+  "changes": [
+    "Rilis pertama"
+  ],
+  "releases": [
+    {
+      "versionCode": 2,
+      "versionName": "1.1",
+      "date": "2026-12-22",
+      "file": "app-debug.apk",
+      "changes": [
+        "Rilis pertama"
+      ]
+    }
+  ]
+}
