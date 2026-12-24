@@ -12,8 +12,9 @@
       "date": "2026-12-24",
       "file": "PWG-V1.2.apk",
       "changes": [
-        "Rilis pertama"
-    }
+        "Rilis pertama"]
+    },
+  
     {
       "versionCode": 2,
       "versionName": "1.1",
