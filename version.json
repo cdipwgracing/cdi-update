@@ -1,10 +1,17 @@
 {
-  "versionCode": 6,
-  "versionName": "1.1.4",
+  "versionCode": 7,
+  "versionName": "1.1.5",
   "downloadUrl": "https://cdipwgracing.github.io/cdi-update/",
   "changes": ["Rilis pertama"],
   
   "releases": [
+     {
+    "versionCode": 7,
+      "versionName": "1.1.5",
+      "date": "2026-12-31",
+      "file": "PWG-V1.1.5.apk",
+      "changes": [ "Rilis pertama"]
+    },
     {
     "versionCode": 6,
       "versionName": "1.1.4",
@@ -12,13 +19,6 @@
       "file": "PWG-V1.1.4.apk",
       "changes": [ "Rilis pertama"]
     },
-    {
-       "versionCode": 5,
-      "versionName": "1.4",
-      "date": "2026-12-24",
-      "file": "PWG-V1.4.apk",
-      "changes": [ "Rilis pertama"]
-    }
     
   ]
 }
