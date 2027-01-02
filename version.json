@@ -1,10 +1,17 @@
 {
-  "versionCode": 13,
-  "versionName": "1.2.2",
+  "versionCode": 14,
+  "versionName": "1.2.3",
   "downloadUrl": "https://cdipwgracing.github.io/cdi-update/",
   "changes": ["Rilis pertama"],
   
   "releases": [
+     {
+    "versionCode": 14,
+      "versionName": "1.2.3",
+      "date": "2027-1-2",
+      "file": "PWG-V1.2.3.apk",
+      "changes": [ "Rilis pertama"]
+    },
     {
     "versionCode": 13,
       "versionName": "1.2.2",
